@@ -17,7 +17,17 @@ ax.set_title('Vault graph')
 plt.show()
 ```
 
-The example is used in the `obsidiantools` demo.
+The example above is used in the `obsidiantools` demo.
+
+If you wanted to use front matter `title` info, for example, change the `labels` argument of `nx.draw`:
+```python
+fm_titles_dict = {k:v.get('title', '') for k,v
+                  in vault.front_matter_index.items()}
+
+# ...
+nx.draw(vault.graph, node_color=color_vals, labels=fm_titles_dict, with_labels=True, ax=ax)
+# ...
+```
 
 ## Pyvis
 Basic Pyvis graph, which can be interactive (500px height, 800px width view):
