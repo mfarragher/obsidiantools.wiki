@@ -17,7 +17,9 @@ The `vault.graph` will reflect these graph settings in the Obsidian app:
 
 You can make a subgraph via these recipes to change the 'Existing files only' and 'Orphans' settings.
 
-There is no way yet to include 'Tags' or 'Attachments' in the obsidiantools graph.  The philosophy of obsidiantools so far has been to focus on the notes themselves.
+There is no way yet to include 'Tags' or 'Attachments' in the obsidiantools graph.
+
+**The philosophy of obsidiantools so far has been to focus on the notes themselves as entities in a graph.**  That way, it's possible to do graph analysis on your notes and do NLP analytics on your notes, complementing what you can do in the Obsidian app.
 
 ### Subgraph
 Create a list of graph nodes, `nodes_list`, and make an object of the subgraph via this snippet:
