@@ -1,5 +1,5 @@
 # Home
-Welcome to the obsidiantools wiki!
+Welcome to the obsidiantools wiki!  This wiki gets more into the technical detail beyond the demo.
 
 ## Slight differences from Obsidian app behaviour
 ### Graph
@@ -9,3 +9,32 @@ These are some differences in how the NetworkX graph in this package appears ver
 
 The graph won't reflect the Obsidian app's graph if you use relative paths to notes in your wikilinks like `[[.foo]]` & `[[..bar]]`.
 That's a bit too complex for the package to cover.  The package tries to capture behaviour of the **'Shortest path when possible' setting** for new links.
+
+## Graph
+The `vault.graph` will reflect these graph settings in the Obsidian app:
+
+![graph-settings](https://user-images.githubusercontent.com/33595938/209439527-be9d6aa2-26ba-4040-aaba-c33d16a3e12c.png)
+
+You can make a subgraph via these recipes to change the 'Existing files only' and 'Orphans' settings.
+
+There is no way yet to include 'Tags' or 'Attachments' in the obsidiantools graph.  The philosophy of obsidiantools so far has been to focus on the notes themselves.
+
+### Subgraph
+Create a list of graph nodes, `nodes_list`, and make an object of the subgraph via this snippet:
+```python
+G = vault.graph.subgraph(nodes_list).copy()
+```
+
+Now, the `nodes_list` examples below can give you ideas of how to reflect changes to 'Existing files only' and 'Orphans' settings.
+
+#### Untoggle Orphans setting
+```python
+nodes_list = list(set(vault.graph.nodes())
+                  .difference(set(vault.isolated_notes)))
+```
+
+#### Toggle existing files only
+```python
+nodes_list = list(set(vault.graph.nodes())
+                  .difference(set(vault.nonexistent_notes)))
+```
