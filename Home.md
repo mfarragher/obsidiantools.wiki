@@ -29,7 +29,7 @@ G = vault.graph.subgraph(nodes_list).copy()
 
 Now, the `nodes_list` examples below can give you ideas of how to reflect changes to 'Existing files only' and 'Orphans' settings.
 
-#### Untoggle Orphans setting
+#### Untoggle orphans setting
 ```python
 nodes_list = list(set(vault.graph.nodes())
                   .difference(set(vault.isolated_notes)))
